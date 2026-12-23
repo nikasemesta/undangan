@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding of Nadia & Raka — Olive Editorial</title>
+  <title>The Wedding of Dipo & Manda — Olive Editorial</title>
 
   <!-- Open Graph / WhatsApp Preview -->
-  <meta property="og:title" content="The Wedding of Nadia & Raka" />
+  <meta property="og:title" content="The Wedding of Dipo & Manda" />
   <meta property="og:description" content="Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pernikahan kami." />
   <meta property="og:image" content="https://nikasemesta.github.io/undangan-jawa/olive-editorial/img/pasangan.jpeg" />
   <meta property="og:type" content="website" />
@@ -34,7 +34,8 @@
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-script: 'Sacramento', cursive;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-curtain: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -68,6 +69,168 @@
     }
 
     /* =========================================
+       SCROLL ENTRANCE CHOREOGRAPHY SYSTEM
+       (GAMBAR + TULISAN HIDUP SAAT MASUK SECTION)
+    ========================================= */
+    [data-anim] {
+      opacity: 0;
+      will-change: transform, opacity, clip-path;
+      transition-property: opacity, transform, clip-path, letter-spacing;
+      transition-duration: 0.9s;
+      transition-timing-function: var(--ease-editorial);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    /* Text & Block Entrances */
+    [data-anim="fade-up"] {
+      transform: translate3d(0, 36px, 0);
+    }
+
+    [data-anim="fade-down"] {
+      transform: translate3d(0, -28px, 0);
+    }
+
+    [data-anim="slide-left"] {
+      transform: translate3d(-48px, 0, 0);
+    }
+
+    [data-anim="slide-right"] {
+      transform: translate3d(48px, 0, 0);
+    }
+
+    [data-anim="scale-in"] {
+      transform: translate3d(0, 18px, 0) scale(0.92);
+    }
+
+    [data-anim="monogram-in"] {
+      transform: translate3d(0, 18px, 0) scale(0.84);
+      letter-spacing: 0.22em;
+    }
+
+    [data-anim="cutout-in"] {
+      transform: translate3d(-32px, 32px, 0);
+      transition-duration: 0.95s;
+    }
+
+    /* Editorial Curtain Image Reveals (Clip-Path + Subtle Zoom-Out) */
+    [data-anim="clip-up"] {
+      opacity: 1;
+      clip-path: inset(100% 0 0 0);
+      transition-duration: 1.1s;
+      transition-timing-function: var(--ease-curtain);
+    }
+
+    [data-anim="clip-up"] img {
+      transform: scale(1.14);
+      transition: transform 1.35s var(--ease-curtain) var(--delay, 0ms);
+    }
+
+    [data-anim="clip-left"] {
+      opacity: 1;
+      clip-path: inset(0 100% 0 0);
+      transition-duration: 1.05s;
+      transition-timing-function: var(--ease-curtain);
+    }
+
+    [data-anim="clip-left"] img {
+      transform: scale(1.12);
+      transition: transform 1.3s var(--ease-curtain) var(--delay, 0ms);
+    }
+
+    [data-anim="clip-right"] {
+      opacity: 1;
+      clip-path: inset(0 0 0 100%);
+      transition-duration: 1.05s;
+      transition-timing-function: var(--ease-curtain);
+    }
+
+    [data-anim="clip-right"] img {
+      transform: scale(1.12);
+      transition: transform 1.3s var(--ease-curtain) var(--delay, 0ms);
+    }
+
+    [data-anim="clip-soft"] {
+      opacity: 0;
+      clip-path: inset(14% 0 14% 0 round 14px);
+      transform: translate3d(0, 20px, 0);
+      transition-duration: 1.1s;
+      transition-timing-function: var(--ease-curtain);
+    }
+
+    [data-anim="clip-soft"] img {
+      transform: scale(1.14);
+      transition: transform 1.35s var(--ease-curtain) var(--delay, 0ms);
+    }
+
+    [data-anim="zoom-settle"] {
+      opacity: 0;
+      transform: scale(1.08);
+      transition-duration: 1.25s;
+      transition-timing-function: var(--ease-curtain);
+    }
+
+    /* Active Visible State */
+    [data-anim].in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      clip-path: inset(0 0 0 0);
+    }
+
+    [data-anim="clip-soft"].in-view {
+      clip-path: inset(0 0 0 0 round 14px);
+    }
+
+    [data-anim="monogram-in"].in-view {
+      letter-spacing: -0.04em;
+    }
+
+    [data-anim="clip-up"].in-view img,
+    [data-anim="clip-left"].in-view img,
+    [data-anim="clip-right"].in-view img,
+    [data-anim="clip-soft"].in-view img {
+      transform: scale(1);
+    }
+
+    /* Animated Hairline Dividers (Countdown & Timeline) */
+    .line-draw-x {
+      position: relative;
+    }
+
+    .line-draw-x::before,
+    .line-draw-x::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.28);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 1s var(--ease-editorial) 0.25s;
+    }
+
+    .line-draw-x::before { top: 0; }
+    .line-draw-x::after { bottom: 0; }
+
+    .line-draw-x.in-view::before,
+    .line-draw-x.in-view::after {
+      transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-anim],
+      [data-anim] img,
+      .line-draw-x::before,
+      .line-draw-x::after,
+      .story-timeline::before {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =========================================
        CUSTOM CURSOR HALO (DESKTOP POINTER ONLY)
     ========================================= */
     .cursor-dot,
@@ -79,7 +242,7 @@
       z-index: 10000;
       border-radius: 50%;
       opacity: 0;
-      transition: opacity 0.3s ease, width 0.25s var(--ease-out), height 0.25s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease;
+      transition: opacity 0.3s ease, width 0.25s var(--ease-editorial), height 0.25s var(--ease-editorial), background-color 0.25s ease, border-color 0.25s ease;
       transform: translate3d(-50%, -50%, 0);
       will-change: transform;
     }
@@ -134,7 +297,6 @@
       width: 100%;
     }
 
-    /* Left Sticky Panel (Desktop Only) */
     .desktop-stage {
       display: none;
     }
@@ -167,6 +329,12 @@
         object-fit: cover;
         object-position: 50% 22%;
         filter: saturate(0.92) contrast(1.02);
+        animation: stageSettle 1.8s var(--ease-curtain) forwards;
+      }
+
+      @keyframes stageSettle {
+        from { transform: scale(1.08); opacity: 0.7; }
+        to { transform: scale(1); opacity: 1; }
       }
 
       .desktop-stage-scrim {
@@ -193,6 +361,8 @@
         text-transform: uppercase;
         color: rgba(255, 255, 255, 0.78);
         margin-bottom: 8px;
+        opacity: 0;
+        animation: coverFadeUp 0.9s var(--ease-editorial) 0.2s forwards;
       }
 
       .desktop-stage-names {
@@ -202,6 +372,8 @@
         line-height: 1.08;
         letter-spacing: 0.02em;
         margin-bottom: 10px;
+        opacity: 0;
+        animation: coverFadeUp 0.95s var(--ease-editorial) 0.35s forwards;
       }
 
       .desktop-stage-date {
@@ -212,6 +384,8 @@
         display: inline-flex;
         align-items: center;
         gap: 12px;
+        opacity: 0;
+        animation: coverFadeUp 0.95s var(--ease-editorial) 0.5s forwards;
       }
 
       .desktop-stage-date::before {
@@ -252,8 +426,19 @@
     }
 
     /* =========================================
-       COVER OVERLAY (SEAMLESS OLIVE FADE)
+       COVER OVERLAY (SEAMLESS OLIVE FADE + OPENING MOTION)
     ========================================= */
+    @keyframes coverFadeUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
     #cover-overlay {
       position: fixed;
       top: 0;
@@ -266,7 +451,7 @@
       flex-direction: column;
       justify-content: flex-end;
       overflow: hidden;
-      transition: transform 1.05s var(--ease-out), opacity 0.85s ease, visibility 1.05s ease;
+      transition: transform 1.05s var(--ease-editorial), opacity 0.85s ease, visibility 1.05s ease;
     }
 
     @media (min-width: 960px) {
@@ -305,6 +490,7 @@
       object-position: 50% 20%;
       transition: transform 0.35s ease-out;
       will-change: transform;
+      animation: stageSettle 1.6s var(--ease-curtain) forwards;
     }
 
     .cover-fade {
@@ -328,6 +514,12 @@
       padding: 28px 30px 44px;
       background: linear-gradient(180deg, transparent 0%, var(--olive) 22%);
     }
+
+    .cover-stagger-1 { opacity: 0; animation: coverFadeUp 0.85s var(--ease-editorial) 0.15s forwards; }
+    .cover-stagger-2 { opacity: 0; animation: coverFadeUp 0.90s var(--ease-editorial) 0.30s forwards; }
+    .cover-stagger-3 { opacity: 0; animation: coverFadeUp 0.85s var(--ease-editorial) 0.45s forwards; }
+    .cover-stagger-4 { opacity: 0; animation: coverFadeUp 0.85s var(--ease-editorial) 0.58s forwards; }
+    .cover-stagger-5 { opacity: 0; animation: coverFadeUp 0.85s var(--ease-editorial) 0.72s forwards; }
 
     .cover-eyebrow {
       font-size: 0.72rem;
@@ -390,7 +582,7 @@
       letter-spacing: 0.08em;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.25s var(--ease-out), letter-spacing 0.25s ease, opacity 0.25s ease;
+      transition: transform 0.25s var(--ease-editorial), letter-spacing 0.25s ease, opacity 0.25s ease;
       will-change: transform;
     }
 
@@ -402,7 +594,7 @@
       bottom: 2px;
       width: 11px;
       border: 1.5px solid currentColor;
-      transition: transform 0.3s var(--ease-out), width 0.3s var(--ease-out);
+      transition: transform 0.3s var(--ease-editorial), width 0.3s var(--ease-editorial);
       pointer-events: none;
     }
 
@@ -439,11 +631,12 @@
     }
 
     /* =========================================
-       SECTIONS & REVEAL ANIMATION
+       SECTIONS BASE
     ========================================= */
     .sec {
       position: relative;
-      padding: 58px 26px;
+      padding: 62px 26px;
+      overflow: hidden;
     }
 
     .sec-olive {
@@ -459,17 +652,6 @@
     .sec-alabaster {
       background-color: var(--bg-alabaster);
       color: var(--ink);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .eyebrow {
@@ -571,8 +753,6 @@
       max-width: 340px;
       margin: 0 auto 24px;
       padding: 16px 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.24);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .cd-cell {
@@ -599,8 +779,9 @@
        2. MONOGRAM, FILMSTRIP MARQUEE & QUOTE
     ========================================= */
     .quote-sec {
-      padding: 12px 0 56px;
+      padding: 14px 0 58px;
       text-align: center;
+      overflow: hidden;
     }
 
     .monogram {
@@ -623,7 +804,6 @@
       margin: 0 2px;
     }
 
-    /* Filmstrip Marquee */
     .filmstrip-wrap {
       width: 100%;
       overflow: hidden;
@@ -661,7 +841,7 @@
       cursor: pointer;
       position: relative;
       background-color: rgba(255, 255, 255, 0.12);
-      transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+      transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s ease;
     }
 
     .filmstrip-item img {
@@ -669,7 +849,7 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 20%;
-      transition: transform 0.5s var(--ease-out);
+      transition: transform 0.5s var(--ease-editorial);
     }
 
     .filmstrip-item:hover {
@@ -716,11 +896,23 @@
       margin: 0 auto;
     }
 
-    /* 3D Tilt + Radial Glare Base */
+    /* Wrapper separates scroll-entrance transform from inner 3D-tilt transform */
+    .card-motion-wrap {
+      margin-bottom: 24px;
+    }
+
+    .card-motion-wrap.mb-18 {
+      margin-bottom: 18px;
+    }
+
+    .card-motion-wrap.mb-14 {
+      margin-bottom: 14px;
+    }
+
     .tilt-card {
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+      transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
       will-change: transform;
     }
 
@@ -750,7 +942,6 @@
       overflow: hidden;
       border: 1px solid var(--border-soft);
       box-shadow: 0 12px 30px rgba(43, 46, 38, 0.06);
-      margin-bottom: 24px;
     }
 
     .couple-media-row {
@@ -803,11 +994,11 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 18%;
-      transition: transform 0.6s var(--ease-out);
     }
 
-    .couple-card:hover .couple-photo-slot img {
+    .couple-card:hover .couple-photo-slot.in-view img {
       transform: scale(1.04);
+      transition: transform 0.55s var(--ease-editorial) 0s;
     }
 
     .couple-photo-caption {
@@ -874,9 +1065,9 @@
       text-align: center;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 2rem;
+      font-size: 2.1rem;
       color: var(--olive-muted);
-      margin: 4px 0 24px;
+      margin: 2px 0 24px;
     }
 
     /* =========================================
@@ -885,8 +1076,7 @@
     .event-banner {
       border-radius: 14px;
       overflow: hidden;
-      height: 210px;
-      margin-bottom: 24px;
+      height: 215px;
       border: 1px solid var(--border-soft);
       background-color: var(--olive-soft);
     }
@@ -896,11 +1086,11 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 35%;
-      transition: transform 0.6s var(--ease-out);
     }
 
-    .event-banner:hover img {
+    .card-motion-wrap.in-view .event-banner:hover img {
       transform: scale(1.04);
+      transition: transform 0.55s var(--ease-editorial) 0s;
     }
 
     .event-card {
@@ -910,7 +1100,6 @@
       overflow: hidden;
       border: 1px solid var(--border-soft);
       box-shadow: 0 10px 26px rgba(43, 46, 38, 0.05);
-      margin-bottom: 18px;
     }
 
     .event-card.ribbon-right {
@@ -963,7 +1152,7 @@
     }
 
     /* =========================================
-       5. OUR STORY (EDITORIAL TIMELINE)
+       5. OUR STORY (EDITORIAL TIMELINE + LINE DRAW)
     ========================================= */
     .story-header {
       margin-bottom: 28px;
@@ -982,7 +1171,14 @@
       top: 10px;
       bottom: 10px;
       width: 1px;
-      background: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.42);
+      transform: scaleY(0);
+      transform-origin: top center;
+      transition: transform 1.4s var(--ease-editorial) 0.15s;
+    }
+
+    .story-timeline.line-drawn::before {
+      transform: scaleY(1);
     }
 
     .story-entry {
@@ -1006,7 +1202,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.3s var(--ease-out), background-color 0.3s ease, box-shadow 0.3s ease;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.65s var(--ease-editorial) 0.12s, opacity 0.55s ease 0.12s, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .story-entry.in-view .story-node {
+      transform: scale(1);
+      opacity: 1;
     }
 
     .story-node::after {
@@ -1015,7 +1218,6 @@
       height: 5px;
       border-radius: 50%;
       background-color: #FFFFFF;
-      transition: transform 0.3s var(--ease-out);
     }
 
     .story-entry:hover .story-node {
@@ -1043,11 +1245,11 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 25%;
-      transition: transform 0.55s var(--ease-out);
     }
 
-    .story-entry:hover .story-photo img {
+    .story-entry:hover .story-photo.in-view img {
       transform: scale(1.05);
+      transition: transform 0.55s var(--ease-editorial) 0s;
     }
 
     .story-body {
@@ -1089,6 +1291,10 @@
       gap: 10px;
     }
 
+    .gallery-tile-wrap.is-wide {
+      grid-column: span 2;
+    }
+
     .gallery-tile {
       position: relative;
       border-radius: 12px;
@@ -1099,8 +1305,7 @@
       border: 1px solid var(--border-soft);
     }
 
-    .gallery-tile.is-wide {
-      grid-column: span 2;
+    .gallery-tile-wrap.is-wide .gallery-tile {
       aspect-ratio: 16 / 10;
     }
 
@@ -1109,15 +1314,15 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 22%;
-      transition: transform 0.55s var(--ease-out);
     }
 
-    .gallery-tile.is-wide img {
+    .gallery-tile-wrap.is-wide .gallery-tile img {
       object-position: 50% 35%;
     }
 
-    .gallery-tile:hover img {
+    .gallery-tile-wrap.in-view .gallery-tile:hover img {
       transform: scale(1.06);
+      transition: transform 0.55s var(--ease-editorial) 0s;
     }
 
     .gallery-zoom-badge {
@@ -1135,7 +1340,7 @@
       font-size: 0.72rem;
       opacity: 0;
       transform: translateY(6px);
-      transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-editorial);
       backdrop-filter: blur(4px);
     }
 
@@ -1145,7 +1350,7 @@
     }
 
     /* =========================================
-       7. TANDA KASIH (COLLAPSIBLE GIFT)
+       7. TANDA KASIH (COLLAPSIBLE GIFT + STAGGER)
     ========================================= */
     .gift-sec {
       text-align: center;
@@ -1161,22 +1366,31 @@
     .gift-panel {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.55s var(--ease-out), opacity 0.4s ease;
+      transition: max-height 0.6s var(--ease-editorial), opacity 0.45s ease;
       opacity: 0;
     }
 
     .gift-panel.is-open {
-      max-height: 760px;
+      max-height: 780px;
       opacity: 1;
       margin-top: 22px;
     }
+
+    .gift-panel .bank-motion-item {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.6s var(--ease-editorial), transform 0.6s var(--ease-editorial);
+    }
+
+    .gift-panel.is-open .bank-motion-item:nth-child(1) { transition-delay: 0.08s; opacity: 1; transform: translate3d(0, 0, 0); }
+    .gift-panel.is-open .bank-motion-item:nth-child(2) { transition-delay: 0.18s; opacity: 1; transform: translate3d(0, 0, 0); }
+    .gift-panel.is-open .bank-motion-item:nth-child(3) { transition-delay: 0.28s; opacity: 1; transform: translate3d(0, 0, 0); }
 
     .bank-card {
       background: var(--bg-white);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 20px;
-      margin-bottom: 14px;
       text-align: left;
       box-shadow: 0 8px 22px rgba(43, 46, 38, 0.04);
     }
@@ -1412,6 +1626,7 @@
     .closing-sec {
       padding: 18px 0 0;
       background-color: var(--bg-white);
+      overflow: hidden;
     }
 
     .closing-text-wrap {
@@ -1433,7 +1648,12 @@
       background-color: var(--olive-soft);
     }
 
-    .closing-photo-stage img {
+    .closing-photo-curtain {
+      width: 100%;
+      height: 100%;
+    }
+
+    .closing-photo-curtain img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1489,7 +1709,7 @@
       opacity: 0;
       transform: translateY(16px);
       pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s var(--ease-out);
+      transition: opacity 0.45s ease, transform 0.45s var(--ease-editorial);
     }
 
     .floating-controls.is-visible {
@@ -1512,7 +1732,7 @@
       font-size: 0.85rem;
       box-shadow: 0 6px 18px rgba(24, 28, 20, 0.24);
       backdrop-filter: blur(6px);
-      transition: transform 0.25s var(--ease-out), background-color 0.25s ease;
+      transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease;
     }
 
     .fab-btn:hover {
@@ -1628,7 +1848,7 @@
       z-index: 1200;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-editorial);
       white-space: nowrap;
       max-width: 90vw;
       overflow: hidden;
@@ -1640,7 +1860,6 @@
       transform: translate(-50%, 0);
     }
 
-    /* Fallback placeholder if image truly missing */
     .img-placeholder {
       width: 100%;
       height: 100%;
@@ -1671,12 +1890,12 @@
     ====================================== -->
     <aside class="desktop-stage" id="desktopStage" data-cursor-dark>
       <div class="desktop-stage-bg" id="stageParallax">
-        <img src="./img/pasangan.jpeg" alt="Nadia & Raka" data-smart-img="pasangan" />
+        <img src="./img/pasangan.jpeg" alt="Dipo & Manda" data-smart-img="pasangan" />
       </div>
       <div class="desktop-stage-scrim"></div>
       <div class="desktop-stage-caption">
         <div class="desktop-stage-eyebrow">The Wedding of</div>
-        <h2 class="desktop-stage-names">Nadia &amp; Raka</h2>
+        <h2 class="desktop-stage-names">Dipo &amp; Manda</h2>
         <div class="desktop-stage-date">Minggu, 20 Desember 2026</div>
       </div>
     </aside>
@@ -1686,21 +1905,23 @@
     ====================================== -->
     <div id="cover-overlay" data-cursor-dark>
       <div class="cover-photo-wrap">
-        <img src="./img/pasangan.jpeg" alt="Sampul Nadia & Raka" id="coverParallaxImg" data-smart-img="pasangan" />
+        <img src="./img/pasangan.jpeg" alt="Sampul Dipo & Manda" id="coverParallaxImg" data-smart-img="pasangan" />
         <div class="cover-fade"></div>
       </div>
 
       <div class="cover-content">
-        <p class="cover-eyebrow">The Wedding of</p>
-        <h1 class="cover-names">Nadia &amp; Raka</h1>
-        <p class="cover-guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-        <div class="cover-guest-name" id="guestNameDisplay">Tamu Undangan</div>
-        <p class="cover-disclaimer">*Mohon maaf apabila ada kesalahan pada penulisan nama dan gelar</p>
+        <p class="cover-eyebrow cover-stagger-1">The Wedding of</p>
+        <h1 class="cover-names cover-stagger-2">Dipo &amp; Manda</h1>
+        <p class="cover-guest-label cover-stagger-3">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <div class="cover-guest-name cover-stagger-4" id="guestNameDisplay">Tamu Undangan</div>
+        <p class="cover-disclaimer cover-stagger-4">*Mohon maaf apabila ada kesalahan pada penulisan nama dan gelar</p>
 
-        <button type="button" class="btn-bracket magnetic" id="btnOpenInvitation" onclick="openInvitation()">
-          <i class="fa-regular fa-envelope-open"></i>
-          <span>Buka Undangan</span>
-        </button>
+        <div class="cover-stagger-5">
+          <button type="button" class="btn-bracket magnetic" id="btnOpenInvitation" onclick="openInvitation()">
+            <i class="fa-regular fa-envelope-open"></i>
+            <span>Buka Undangan</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1711,220 +1932,240 @@
 
       <!-- 1. HERO & COUNTDOWN -->
       <section class="hero-block" id="hero" data-cursor-dark>
-        <div class="hero-photo-box">
-          <img src="./img/pasangan.jpeg" alt="Nadia & Raka" id="heroParallaxImg" data-smart-img="pasangan" />
+        <div class="hero-photo-box" data-anim="zoom-settle" style="--delay: 80ms;">
+          <img src="./img/pasangan.jpeg" alt="Dipo & Manda" id="heroParallaxImg" data-smart-img="pasangan" />
           <div class="hero-photo-fade"></div>
         </div>
 
-        <div class="hero-body reveal">
-          <span class="eyebrow">The Wedding of</span>
-          <h1 class="hero-title">Nadia &amp; Raka</h1>
-          <p class="hero-date-line">Minggu &bull; 20 Desember 2026</p>
+        <div class="hero-body">
+          <span class="eyebrow" data-anim="fade-up" style="--delay: 160ms;">The Wedding of</span>
+          <h1 class="hero-title" data-anim="fade-up" style="--delay: 260ms;">Dipo &amp; Manda</h1>
+          <p class="hero-date-line" data-anim="fade-up" style="--delay: 360ms;">Minggu &bull; 20 Desember 2026</p>
 
-          <div class="countdown-strip" aria-label="Hitung mundur hari pernikahan">
-            <div class="cd-cell">
+          <div class="countdown-strip line-draw-x" data-anim="fade-up" style="--delay: 420ms;" aria-label="Hitung mundur hari pernikahan">
+            <div class="cd-cell" data-anim="fade-up" style="--delay: 480ms;">
               <span class="cd-num" id="cd-days">00</span>
               <span class="cd-lbl">Hari</span>
             </div>
-            <div class="cd-cell">
+            <div class="cd-cell" data-anim="fade-up" style="--delay: 560ms;">
               <span class="cd-num" id="cd-hours">00</span>
               <span class="cd-lbl">Jam</span>
             </div>
-            <div class="cd-cell">
+            <div class="cd-cell" data-anim="fade-up" style="--delay: 640ms;">
               <span class="cd-num" id="cd-mins">00</span>
               <span class="cd-lbl">Menit</span>
             </div>
-            <div class="cd-cell">
+            <div class="cd-cell" data-anim="fade-up" style="--delay: 720ms;">
               <span class="cd-num" id="cd-secs">00</span>
               <span class="cd-lbl">Detik</span>
             </div>
           </div>
 
-          <button type="button" class="btn-bracket magnetic" onclick="downloadCalendar()">
-            <i class="fa-regular fa-calendar-check"></i>
-            <span>Simpan ke Kalender</span>
-          </button>
+          <div data-anim="fade-up" style="--delay: 800ms;">
+            <button type="button" class="btn-bracket magnetic" onclick="downloadCalendar()">
+              <i class="fa-regular fa-calendar-check"></i>
+              <span>Simpan ke Kalender</span>
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- 2. MONOGRAM, PHOTO FILMSTRIP & QUOTE -->
       <section class="sec-olive quote-sec" data-cursor-dark>
-        <div class="monogram reveal" aria-label="Monogram N dan R">
-          <span>N</span><span class="amp">&amp;</span><span>R</span>
+        <div class="monogram" data-anim="monogram-in" style="--delay: 60ms;" aria-label="Monogram D dan M">
+          <span>D</span><span class="amp">&amp;</span><span>M</span>
         </div>
 
-        <div class="filmstrip-wrap reveal" aria-label="Galeri pita foto">
+        <div class="filmstrip-wrap" data-anim="slide-right" style="--delay: 180ms;" aria-label="Galeri pita foto">
           <div class="filmstrip-track" id="filmstripTop"></div>
         </div>
 
-        <div class="quote-body reveal">
-          <p class="quote-text">
+        <div class="quote-body">
+          <p class="quote-text" data-anim="fade-up" style="--delay: 240ms;">
             &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.&rdquo;
           </p>
-          <p class="quote-ref">(QS. Ar-Rum : 21)</p>
+          <p class="quote-ref" data-anim="fade-up" style="--delay: 360ms;">(QS. Ar-Rum : 21)</p>
         </div>
       </section>
 
       <!-- 3. MEMPELAI (THE GROOM & THE BRIDE) -->
       <section class="sec sec-white" id="mempelai">
-        <div class="intro-block reveal">
-          <p class="script-greeting">Assalamualaikum Wr. Wb.</p>
-          <p class="intro-desc">
+        <div class="intro-block">
+          <p class="script-greeting" data-anim="fade-up" style="--delay: 60ms;">Assalamualaikum Wr. Wb.</p>
+          <p class="intro-desc" data-anim="fade-up" style="--delay: 180ms;">
             Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
           </p>
         </div>
 
-        <!-- Groom Card -->
-        <article class="couple-card tilt-card reveal" data-tilt>
-          <div class="couple-media-row">
-            <div class="vertical-ribbon">
-              <span>The Groom</span>
+        <!-- Groom Card (Slides in from Left + Curtain Photo Reveal) -->
+        <div class="card-motion-wrap" data-anim="slide-left" style="--delay: 120ms;">
+          <article class="couple-card tilt-card" data-tilt>
+            <div class="couple-media-row">
+              <div class="vertical-ribbon">
+                <span>The Groom</span>
+              </div>
+              <div class="couple-photo-slot" data-anim="clip-left" style="--delay: 220ms;">
+                <img src="./img/pria.jpeg" alt="Dipo Mahendra" loading="lazy" data-smart-img="pria" />
+                <div class="couple-photo-caption" data-anim="fade-up" style="--delay: 420ms;">Dipo</div>
+              </div>
             </div>
-            <div class="couple-photo-slot">
-              <img src="./img/pria.jpeg" alt="Raka Pratama" loading="lazy" data-smart-img="pria" />
-              <div class="couple-photo-caption">Raka</div>
+            <div class="couple-info">
+              <h3 class="couple-fullname" data-anim="fade-up" style="--delay: 240ms;">Dipo Mahendra, S.Ars.</h3>
+              <p class="couple-parents" data-anim="fade-up" style="--delay: 340ms;">
+                Putra kedua dari<br />
+                <strong>Bapak Ir. Hendra Kusuma</strong> &amp; <strong>Ibu Ratna Dewi</strong><br />
+                Bandung, Jawa Barat
+              </p>
+              <div data-anim="fade-up" style="--delay: 420ms;">
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="couple-social">
+                  <i class="fa-brands fa-instagram"></i> @dipomahendra
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="couple-info">
-            <h3 class="couple-fullname">Raka Pratama, S.Ars.</h3>
-            <p class="couple-parents">
-              Putra kedua dari<br />
-              <strong>Bapak Ir. Hendra Pratama</strong> &amp; <strong>Ibu Ratna Dewi</strong><br />
-              Bandung, Jawa Barat
-            </p>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="couple-social">
-              <i class="fa-brands fa-instagram"></i> @rakapratama
-            </a>
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <div class="couple-amp reveal">&amp;</div>
+        <div class="couple-amp" data-anim="scale-in" style="--delay: 80ms;">&amp;</div>
 
-        <!-- Bride Card -->
-        <article class="couple-card tilt-card reveal" data-tilt>
-          <div class="couple-media-row is-reversed">
-            <div class="vertical-ribbon">
-              <span>The Bride</span>
+        <!-- Bride Card (Slides in from Right + Curtain Photo Reveal) -->
+        <div class="card-motion-wrap" data-anim="slide-right" style="--delay: 120ms;">
+          <article class="couple-card tilt-card" data-tilt>
+            <div class="couple-media-row is-reversed">
+              <div class="vertical-ribbon">
+                <span>The Bride</span>
+              </div>
+              <div class="couple-photo-slot" data-anim="clip-right" style="--delay: 220ms;">
+                <img src="./img/wanita.jpeg" alt="Amanda Kirana" loading="lazy" data-smart-img="wanita" />
+                <div class="couple-photo-caption" data-anim="fade-up" style="--delay: 420ms;">Manda</div>
+              </div>
             </div>
-            <div class="couple-photo-slot">
-              <img src="./img/wanita.jpeg" alt="Nadia Larasati" loading="lazy" data-smart-img="wanita" />
-              <div class="couple-photo-caption">Nadia</div>
+            <div class="couple-info align-right">
+              <h3 class="couple-fullname" data-anim="fade-up" style="--delay: 240ms;">Amanda Kirana, S.Ds.</h3>
+              <p class="couple-parents" data-anim="fade-up" style="--delay: 340ms;">
+                Putri pertama dari<br />
+                <strong>Bapak Drs. Budi Santoso</strong> &amp; <strong>Ibu Siti Rahmawati</strong><br />
+                Yogyakarta
+              </p>
+              <div data-anim="fade-up" style="--delay: 420ms;">
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="couple-social">
+                  <i class="fa-brands fa-instagram"></i> @amandakirana
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="couple-info align-right">
-            <h3 class="couple-fullname">Nadia Larasati, S.Ds.</h3>
-            <p class="couple-parents">
-              Putri pertama dari<br />
-              <strong>Bapak Drs. Budi Santoso</strong> &amp; <strong>Ibu Siti Rahmawati</strong><br />
-              Yogyakarta
-            </p>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="couple-social">
-              <i class="fa-brands fa-instagram"></i> @nadialarasati
-            </a>
-          </div>
-        </article>
+          </article>
+        </div>
       </section>
 
       <!-- 4. RANGKAIAN ACARA -->
       <section class="sec sec-alabaster" id="acara">
-        <div class="reveal" style="text-align:center; margin-bottom:22px;">
-          <span class="eyebrow">Save The Date</span>
-          <h2 class="sec-heading">Rangkaian Acara</h2>
+        <div style="text-align:center; margin-bottom:22px;">
+          <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">Save The Date</span>
+          <h2 class="sec-heading" data-anim="fade-up" style="--delay: 160ms;">Rangkaian Acara</h2>
         </div>
 
-        <div class="event-banner tilt-card reveal" data-tilt>
-          <img src="./img/galeri-2.jpeg" alt="Momen Nadia dan Raka" loading="lazy" data-smart-img="galeri-2" />
+        <div class="card-motion-wrap" data-anim="clip-soft" style="--delay: 180ms;">
+          <div class="event-banner tilt-card" data-tilt>
+            <img src="./img/galeri-2.jpeg" alt="Momen Dipo dan Manda" loading="lazy" data-smart-img="galeri-2" />
+          </div>
         </div>
 
-        <!-- Akad Nikah -->
-        <article class="event-card tilt-card reveal" data-tilt>
-          <div class="vertical-ribbon">
-            <span>Akad Nikah</span>
-          </div>
-          <div class="event-details">
-            <h3 class="event-date">Minggu, 20 Desember 2026</h3>
-            <p class="event-time">Pukul 08.00 &ndash; 10.00 WIB</p>
-            <p class="event-venue-name">Glasshouse Pavilion &amp; Courtyard</p>
-            <p class="event-venue-addr">
-              Jl. Palagan Tentara Pelajar KM 8, Sariharjo, Ngaglik, Sleman, Yogyakarta
-            </p>
-            <a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noopener" class="btn-bracket btn-bracket--dark magnetic">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>Petunjuk Lokasi</span>
-            </a>
-          </div>
-        </article>
+        <!-- Akad Nikah (Slides in from Left) -->
+        <div class="card-motion-wrap mb-18" data-anim="slide-left" style="--delay: 120ms;">
+          <article class="event-card tilt-card" data-tilt>
+            <div class="vertical-ribbon">
+              <span>Akad Nikah</span>
+            </div>
+            <div class="event-details">
+              <h3 class="event-date" data-anim="fade-up" style="--delay: 200ms;">Minggu, 20 Desember 2026</h3>
+              <p class="event-time" data-anim="fade-up" style="--delay: 280ms;">Pukul 08.00 &ndash; 10.00 WIB</p>
+              <p class="event-venue-name" data-anim="fade-up" style="--delay: 340ms;">Glasshouse Pavilion &amp; Courtyard</p>
+              <p class="event-venue-addr" data-anim="fade-up" style="--delay: 400ms;">
+                Jl. Palagan Tentara Pelajar KM 8, Sariharjo, Ngaglik, Sleman, Yogyakarta
+              </p>
+              <div data-anim="fade-up" style="--delay: 460ms;">
+                <a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noopener" class="btn-bracket btn-bracket--dark magnetic">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>Petunjuk Lokasi</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
 
-        <!-- Resepsi -->
-        <article class="event-card ribbon-right tilt-card reveal" data-tilt>
-          <div class="vertical-ribbon">
-            <span>Resepsi</span>
-          </div>
-          <div class="event-details">
-            <h3 class="event-date">Minggu, 20 Desember 2026</h3>
-            <p class="event-time">Pukul 11.00 &ndash; 14.00 WIB</p>
-            <p class="event-venue-name">Glasshouse Pavilion &amp; Courtyard</p>
-            <p class="event-venue-addr">
-              Jl. Palagan Tentara Pelajar KM 8, Sariharjo, Ngaglik, Sleman, Yogyakarta
-            </p>
-            <a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noopener" class="btn-bracket btn-bracket--dark magnetic">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>Petunjuk Lokasi</span>
-            </a>
-          </div>
-        </article>
+        <!-- Resepsi (Slides in from Right) -->
+        <div class="card-motion-wrap mb-18" data-anim="slide-right" style="--delay: 160ms;">
+          <article class="event-card ribbon-right tilt-card" data-tilt>
+            <div class="vertical-ribbon">
+              <span>Resepsi</span>
+            </div>
+            <div class="event-details">
+              <h3 class="event-date" data-anim="fade-up" style="--delay: 240ms;">Minggu, 20 Desember 2026</h3>
+              <p class="event-time" data-anim="fade-up" style="--delay: 320ms;">Pukul 11.00 &ndash; 14.00 WIB</p>
+              <p class="event-venue-name" data-anim="fade-up" style="--delay: 380ms;">Glasshouse Pavilion &amp; Courtyard</p>
+              <p class="event-venue-addr" data-anim="fade-up" style="--delay: 440ms;">
+                Jl. Palagan Tentara Pelajar KM 8, Sariharjo, Ngaglik, Sleman, Yogyakarta
+              </p>
+              <div data-anim="fade-up" style="--delay: 500ms;">
+                <a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noopener" class="btn-bracket btn-bracket--dark magnetic">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>Petunjuk Lokasi</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
       <!-- 5. OUR STORY -->
       <section class="sec sec-olive" id="kisah" data-cursor-dark>
-        <div class="story-header reveal">
-          <span class="eyebrow">Our Story</span>
-          <h2 class="sec-heading">Perjalanan Kami</h2>
+        <div class="story-header">
+          <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">Our Story</span>
+          <h2 class="sec-heading" data-anim="fade-up" style="--delay: 160ms;">Perjalanan Kami</h2>
         </div>
 
-        <div class="story-timeline">
-          <article class="story-entry reveal">
+        <div class="story-timeline" id="storyTimeline">
+          <article class="story-entry" data-anim="slide-right" style="--delay: 100ms;">
             <div class="story-node" aria-hidden="true"></div>
             <div class="story-card tilt-card" data-tilt>
-              <div class="story-photo">
+              <div class="story-photo" data-anim="clip-up" style="--delay: 180ms;">
                 <img src="./img/galeri-1.jpeg" alt="Pertemuan Pertama" loading="lazy" data-smart-img="galeri-1" />
               </div>
               <div class="story-body">
-                <div class="story-year">2021</div>
-                <h3 class="story-title">Awal Pertemuan</h3>
-                <p class="story-text">
+                <div class="story-year" data-anim="fade-up" style="--delay: 240ms;">2021</div>
+                <h3 class="story-title" data-anim="fade-up" style="--delay: 310ms;">Awal Pertemuan</h3>
+                <p class="story-text" data-anim="fade-up" style="--delay: 380ms;">
                   Dipertemukan secara tidak sengaja dalam sebuah proyek desain ruang publik. Obrolan singkat tentang kopi dan arsitektur membuka cerita panjang.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="story-entry reveal">
+          <article class="story-entry" data-anim="slide-right" style="--delay: 140ms;">
             <div class="story-node" aria-hidden="true"></div>
             <div class="story-card tilt-card" data-tilt>
-              <div class="story-photo">
+              <div class="story-photo" data-anim="clip-up" style="--delay: 220ms;">
                 <img src="./img/galeri-3.jpeg" alt="Tumbuh Bersama" loading="lazy" data-smart-img="galeri-3" />
               </div>
               <div class="story-body">
-                <div class="story-year">2024</div>
-                <h3 class="story-title">Tumbuh &amp; Menemukan Arah</h3>
-                <p class="story-text">
+                <div class="story-year" data-anim="fade-up" style="--delay: 280ms;">2024</div>
+                <h3 class="story-title" data-anim="fade-up" style="--delay: 350ms;">Tumbuh &amp; Menemukan Arah</h3>
+                <p class="story-text" data-anim="fade-up" style="--delay: 420ms;">
                   Melewati berbagai musim bersama, belajar saling mendengarkan, dan menyadari bahwa pulang terbaik adalah bersama satu sama lain.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="story-entry reveal">
+          <article class="story-entry" data-anim="slide-right" style="--delay: 160ms;">
             <div class="story-node" aria-hidden="true"></div>
             <div class="story-card tilt-card" data-tilt>
-              <div class="story-photo">
+              <div class="story-photo" data-anim="clip-up" style="--delay: 240ms;">
                 <img src="./img/galeri-4.jpeg" alt="Menuju Akad" loading="lazy" data-smart-img="galeri-4" />
               </div>
               <div class="story-body">
-                <div class="story-year">2026</div>
-                <h3 class="story-title">Langkah Menuju Ibadah Terpanjang</h3>
-                <p class="story-text">
+                <div class="story-year" data-anim="fade-up" style="--delay: 300ms;">2026</div>
+                <h3 class="story-title" data-anim="fade-up" style="--delay: 370ms;">Langkah Menuju Ibadah Terpanjang</h3>
+                <p class="story-text" data-anim="fade-up" style="--delay: 440ms;">
                   Dengan izin Allah SWT serta restu kedua keluarga besar, kami memantapkan niat untuk mengikat janji suci pernikahan.
                 </p>
               </div>
@@ -1935,86 +2176,94 @@
 
       <!-- 6. EDITORIAL GALLERY -->
       <section class="sec sec-white" id="galeri">
-        <div class="gallery-header reveal">
-          <span class="eyebrow">A Glimpse of Us</span>
-          <h2 class="sec-heading">Galeri Momen</h2>
+        <div class="gallery-header">
+          <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">A Glimpse of Us</span>
+          <h2 class="sec-heading" data-anim="fade-up" style="--delay: 160ms;">Galeri Momen</h2>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
-          <!-- Populated dynamically for unified Lightbox navigation -->
+          <!-- Populated dynamically with staggered curtain + directional animations -->
         </div>
       </section>
 
       <!-- 7. TANDA KASIH (COLLAPSIBLE) -->
       <section class="sec sec-alabaster gift-sec" id="kado">
-        <div class="reveal">
-          <span class="eyebrow">Wedding Gift</span>
-          <h2 class="sec-heading">Tanda Kasih</h2>
-          <p class="gift-desc">
+        <div>
+          <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">Wedding Gift</span>
+          <h2 class="sec-heading" data-anim="fade-up" style="--delay: 150ms;">Tanda Kasih</h2>
+          <p class="gift-desc" data-anim="fade-up" style="--delay: 240ms;">
             Doa restu Bapak/Ibu/Saudara/i merupakan karunia terindah bagi kami. Namun apabila ingin memberikan tanda kasih, dapat disalurkan melalui:
           </p>
 
-          <button type="button" class="btn-bracket btn-bracket--dark magnetic" id="btnToggleGift" onclick="toggleGiftPanel()">
-            <i class="fa-solid fa-gift"></i>
-            <span>Kirim Tanda Kasih</span>
-          </button>
+          <div data-anim="scale-in" style="--delay: 320ms;">
+            <button type="button" class="btn-bracket btn-bracket--dark magnetic" id="btnToggleGift" onclick="toggleGiftPanel()">
+              <i class="fa-solid fa-gift"></i>
+              <span>Kirim Tanda Kasih</span>
+            </button>
+          </div>
         </div>
 
         <div class="gift-panel" id="giftPanel">
-          <div class="bank-card tilt-card" data-tilt>
-            <div class="bank-top">
-              <span class="bank-name">Bank BCA</span>
-              <span class="bank-tag">Transfer</span>
+          <div class="bank-motion-item card-motion-wrap mb-14">
+            <div class="bank-card tilt-card" data-tilt>
+              <div class="bank-top">
+                <span class="bank-name">Bank BCA</span>
+                <span class="bank-tag">Transfer</span>
+              </div>
+              <div class="bank-number">8021 4567 89</div>
+              <div class="bank-owner">a.n. Amanda Kirana</div>
+              <button type="button" class="btn-copy-pill" onclick="copyText('8021456789', 'Nomor rekening BCA berhasil disalin')">
+                <i class="fa-regular fa-copy"></i> Salin Rekening
+              </button>
             </div>
-            <div class="bank-number">8021 4567 89</div>
-            <div class="bank-owner">a.n. Nadia Larasati</div>
-            <button type="button" class="btn-copy-pill" onclick="copyText('8021456789', 'Nomor rekening BCA berhasil disalin')">
-              <i class="fa-regular fa-copy"></i> Salin Rekening
-            </button>
           </div>
 
-          <div class="bank-card tilt-card" data-tilt>
-            <div class="bank-top">
-              <span class="bank-name">Bank Mandiri</span>
-              <span class="bank-tag">Transfer</span>
+          <div class="bank-motion-item card-motion-wrap mb-14">
+            <div class="bank-card tilt-card" data-tilt>
+              <div class="bank-top">
+                <span class="bank-name">Bank Mandiri</span>
+                <span class="bank-tag">Transfer</span>
+              </div>
+              <div class="bank-number">1380 0223 3445 5</div>
+              <div class="bank-owner">a.n. Dipo Mahendra</div>
+              <button type="button" class="btn-copy-pill" onclick="copyText('1380022334455', 'Nomor rekening Mandiri berhasil disalin')">
+                <i class="fa-regular fa-copy"></i> Salin Rekening
+              </button>
             </div>
-            <div class="bank-number">1380 0223 3445 5</div>
-            <div class="bank-owner">a.n. Raka Pratama</div>
-            <button type="button" class="btn-copy-pill" onclick="copyText('1380022334455', 'Nomor rekening Mandiri berhasil disalin')">
-              <i class="fa-regular fa-copy"></i> Salin Rekening
-            </button>
           </div>
 
-          <div class="bank-card tilt-card" data-tilt>
-            <div class="bank-top">
-              <span class="bank-name">Kirim Kado Fisik</span>
-              <span class="bank-tag">Alamat</span>
+          <div class="bank-motion-item card-motion-wrap mb-14">
+            <div class="bank-card tilt-card" data-tilt>
+              <div class="bank-top">
+                <span class="bank-name">Kirim Kado Fisik</span>
+                <span class="bank-tag">Alamat</span>
+              </div>
+              <div class="bank-owner" style="margin-bottom:14px;">
+                Amanda Kirana &bull; Jl. Palagan Tentara Pelajar No. 14, Sariharjo, Sleman, Yogyakarta 55581
+              </div>
+              <button type="button" class="btn-copy-pill" onclick="copyText('Jl. Palagan Tentara Pelajar No. 14, Sariharjo, Sleman, Yogyakarta 55581', 'Alamat pengiriman kado berhasil disalin')">
+                <i class="fa-regular fa-copy"></i> Salin Alamat
+              </button>
             </div>
-            <div class="bank-owner" style="margin-bottom:14px;">
-              Nadia Larasati &bull; Jl. Palagan Tentara Pelajar No. 14, Sariharjo, Sleman, Yogyakarta 55581
-            </div>
-            <button type="button" class="btn-copy-pill" onclick="copyText('Jl. Palagan Tentara Pelajar No. 14, Sariharjo, Sleman, Yogyakarta 55581', 'Alamat pengiriman kado berhasil disalin')">
-              <i class="fa-regular fa-copy"></i> Salin Alamat
-            </button>
           </div>
         </div>
       </section>
 
       <!-- 8. RSVP & DOA RESTU -->
       <section class="sec sec-white" id="rsvp">
-        <div class="rsvp-header reveal">
-          <span class="eyebrow">RSVP &amp; Wishes</span>
-          <h2 class="sec-heading">Konfirmasi &amp; Doa</h2>
+        <div class="rsvp-header">
+          <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">RSVP &amp; Wishes</span>
+          <h2 class="sec-heading" data-anim="fade-up" style="--delay: 160ms;">Konfirmasi &amp; Doa</h2>
         </div>
 
-        <div class="rsvp-card reveal">
+        <div class="rsvp-card" data-anim="scale-in" style="--delay: 220ms;">
           <form id="rsvpForm" onsubmit="submitRSVP(event)">
-            <div class="field">
+            <div class="field" data-anim="fade-up" style="--delay: 260ms;">
               <label for="rsvpNama">Nama Lengkap</label>
               <input type="text" id="rsvpNama" required placeholder="Tuliskan nama Anda" />
             </div>
 
-            <div class="field">
+            <div class="field" data-anim="fade-up" style="--delay: 320ms;">
               <label>Konfirmasi Kehadiran</label>
               <div class="status-pills">
                 <label class="status-pill">
@@ -2028,7 +2277,7 @@
               </div>
             </div>
 
-            <div class="field">
+            <div class="field" data-anim="fade-up" style="--delay: 380ms;">
               <label for="rsvpJumlah">Jumlah Tamu</label>
               <select id="rsvpJumlah">
                 <option value="1">1 Orang</option>
@@ -2038,15 +2287,17 @@
               </select>
             </div>
 
-            <div class="field">
+            <div class="field" data-anim="fade-up" style="--delay: 440ms;">
               <label for="rsvpPesan">Ucapan &amp; Doa Restu</label>
-              <textarea id="rsvpPesan" rows="3" required placeholder="Tulis doa dan ucapan hangat untuk Nadia & Raka..."></textarea>
+              <textarea id="rsvpPesan" rows="3" required placeholder="Tulis doa dan ucapan hangat untuk Dipo & Manda..."></textarea>
             </div>
 
-            <button type="submit" class="btn-submit-rsvp">
-              <i class="fa-regular fa-paper-plane"></i>
-              <span>Kirim Ucapan</span>
-            </button>
+            <div data-anim="fade-up" style="--delay: 500ms;">
+              <button type="submit" class="btn-submit-rsvp">
+                <i class="fa-regular fa-paper-plane"></i>
+                <span>Kirim Ucapan</span>
+              </button>
+            </div>
           </form>
 
           <div class="wishes-feed" id="wishesFeed" aria-live="polite"></div>
@@ -2055,27 +2306,29 @@
 
       <!-- 9. PENUTUP & CUT-OUT CARD -->
       <section class="closing-sec">
-        <div class="filmstrip-wrap reverse reveal" aria-label="Pita foto penutup">
+        <div class="filmstrip-wrap reverse" data-anim="slide-left" style="--delay: 80ms;" aria-label="Pita foto penutup">
           <div class="filmstrip-track" id="filmstripBottom"></div>
         </div>
 
-        <div class="closing-text-wrap reveal">
-          <p class="closing-note">
+        <div class="closing-text-wrap">
+          <p class="closing-note" data-anim="fade-up" style="--delay: 140ms;">
             Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
           </p>
-          <p class="script-greeting" style="margin-bottom:0;">Wassalamualaikum Wr. Wb.</p>
+          <p class="script-greeting" style="margin-bottom:0; --delay: 260ms;" data-anim="fade-up">Wassalamualaikum Wr. Wb.</p>
         </div>
 
-        <div class="closing-photo-stage reveal">
-          <img src="./img/galeri-4.jpeg" alt="Nadia dan Raka" loading="lazy" data-smart-img="galeri-4" />
-          <div class="closing-cutout">
+        <div class="closing-photo-stage">
+          <div class="closing-photo-curtain" data-anim="clip-up" style="--delay: 120ms;">
+            <img src="./img/galeri-4.jpeg" alt="Dipo dan Manda" loading="lazy" data-smart-img="galeri-4" />
+          </div>
+          <div class="closing-cutout" data-anim="cutout-in" style="--delay: 420ms;">
             <p class="closing-cutout-label">Kami yang berbahagia,</p>
-            <div class="closing-cutout-names">Nadia &amp; Raka</div>
+            <div class="closing-cutout-names">Dipo &amp; Manda</div>
           </div>
         </div>
 
-        <footer class="site-footer">
-          &copy; 2026 Nadia &amp; Raka &bull; Olive Editorial
+        <footer class="site-footer" data-anim="fade-up" style="--delay: 160ms;">
+          &copy; 2026 Dipo &amp; Manda &bull; Olive Editorial
         </footer>
       </section>
 
@@ -2120,7 +2373,7 @@
        KONFIGURASI MEMPELAI (MUDAH DIUBAH PER KLIEN)
     ========================================= */
     const DATA_MEMPELAI = {
-      namaSingkat: "Nadia & Raka",
+      namaSingkat: "Dipo & Manda",
       tanggalAcara: "2026-12-20T08:00:00+07:00",
       tanggalAkhir: "2026-12-20T14:00:00+07:00",
       lokasiSingkat: "Glasshouse Pavilion & Courtyard, Sleman, Yogyakarta",
@@ -2132,10 +2385,10 @@
       { key: "galeri-2", caption: "Tawa Hangat di Taman Zaitun", wide: true },
       { key: "galeri-1", caption: "Melangkah Bersama" },
       { key: "galeri-3", caption: "Obrolan Teduh di Sore Hari" },
-      { key: "pasangan", caption: "Potret Nadia & Raka" },
+      { key: "pasangan", caption: "Potret Dipo & Manda" },
       { key: "galeri-4", caption: "Menyambut Lembaran Baru" },
-      { key: "wanita",   caption: "Nadia Larasati" },
-      { key: "pria",     caption: "Raka Pratama" }
+      { key: "wanita",   caption: "Amanda Kirana" },
+      { key: "pria",     caption: "Dipo Mahendra" }
     ];
 
     const EXT_CANDIDATES = [".jpeg", ".jpg", ".JPEG", ".JPG", ".png"];
@@ -2143,6 +2396,7 @@
     let isAutoScrolling = false;
     let autoScrollRaf = null;
     let toastTimer = null;
+    let scrollChoreographyStarted = false;
 
     /* =========================================
        SMART IMAGE LOADER (ANTI-BUG, AUTO .jpeg/.jpg)
@@ -2198,14 +2452,77 @@
       topTrack.innerHTML = makeFilmstripCards(GALLERY_ITEMS);
       bottomTrack.innerHTML = makeFilmstripCards([...GALLERY_ITEMS].reverse());
 
-      galleryGrid.innerHTML = GALLERY_ITEMS.slice(0, 5).map((item, idx) => `
-        <div class="gallery-tile tilt-card reveal ${item.wide ? "is-wide" : ""}" data-tilt onclick="openLightbox(${idx})">
-          <img src="./img/${item.key}.jpeg" alt="${escapeHTML(item.caption)}" loading="lazy" data-smart-img="${item.key}" />
-          <span class="gallery-zoom-badge"><i class="fa-solid fa-expand"></i></span>
-        </div>
-      `).join("");
+      galleryGrid.innerHTML = GALLERY_ITEMS.slice(0, 5).map((item, idx) => {
+        const animType = item.wide ? "clip-up" : (idx % 2 === 1 ? "clip-left" : "clip-right");
+        const delayMs = idx === 0 ? 120 : ((idx - 1) % 2) * 140 + 100;
+        return `
+          <div class="gallery-tile-wrap ${item.wide ? "is-wide" : ""}" data-anim="${animType}" style="--delay: ${delayMs}ms;">
+            <div class="gallery-tile tilt-card" data-tilt onclick="openLightbox(${idx})">
+              <img src="./img/${item.key}.jpeg" alt="${escapeHTML(item.caption)}" loading="lazy" data-smart-img="${item.key}" />
+              <span class="gallery-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+            </div>
+          </div>
+        `;
+      }).join("");
 
       document.querySelectorAll("img[data-smart-img]").forEach(attachSmartImageFallback);
+    }
+
+    /* =========================================
+       DEFERRED SCROLL CHOREOGRAPHY
+       (MULAI SETELAH SAMPUL DIBUKA AGAR ANIMASI SEGAR)
+    ========================================= */
+    function startScrollChoreography() {
+      if (scrollChoreographyStarted) return;
+      scrollChoreographyStarted = true;
+
+      const animTargets = document.querySelectorAll("[data-anim]");
+      const timelineEl = document.getElementById("storyTimeline");
+
+      if (!("IntersectionObserver" in window)) {
+        animTargets.forEach((el) => el.classList.add("in-view"));
+        if (timelineEl) timelineEl.classList.add("line-drawn");
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -7% 0px"
+      });
+
+      animTargets.forEach((el) => observer.observe(el));
+
+      if (timelineEl) {
+        const lineObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              timelineEl.classList.add("line-drawn");
+              lineObserver.unobserve(timelineEl);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+        lineObserver.observe(timelineEl);
+      }
+
+      // Safety fallback: pastikan elemen yang sudah terlewati di atas atau paling bawah selalu muncul
+      window.addEventListener("scroll", () => {
+        const nearBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+        if (nearBottom) {
+          document.querySelectorAll("[data-anim]:not(.in-view)").forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 60) {
+              el.classList.add("in-view");
+            }
+          });
+        }
+      }, { passive: true });
     }
 
     /* =========================================
@@ -2222,7 +2539,8 @@
         btn.classList.add("is-spinning");
       }).catch(() => {});
 
-      triggerVisibleReveals();
+      // Mulai koreografi animasi masuk tepat saat tirai sampul terangkat
+      setTimeout(startScrollChoreography, 220);
     }
 
     function toggleAudio() {
@@ -2267,7 +2585,7 @@
           stopAutoScroll(false);
           return;
         }
-        window.scrollBy(0, 0.85);
+        window.scrollBy(0, 0.9);
         autoScrollRaf = requestAnimationFrame(step);
       }
       autoScrollRaf = requestAnimationFrame(step);
@@ -2336,7 +2654,7 @@
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = "Pernikahan-Nadia-Raka.ics";
+      link.download = "Pernikahan-Dipo-Manda.ics";
       link.click();
       URL.revokeObjectURL(link.href);
       showToast("File pengingat kalender diunduh");
@@ -2411,7 +2729,7 @@
         nama: "Dina & Fajar",
         status: "Hadir",
         jumlah: "2",
-        pesan: "Selamat menempuh hidup baru Nadia & Raka! Semoga menjadi keluarga sakinah, mawaddah, warahmah."
+        pesan: "Selamat menempuh hidup baru Dipo & Manda! Semoga menjadi keluarga sakinah, mawaddah, warahmah."
       },
       {
         nama: "Arif Budiman",
@@ -2429,7 +2747,7 @@
 
     function getLocalWishes() {
       try {
-        const raw = localStorage.getItem("olive_editorial_wishes");
+        const raw = localStorage.getItem("olive_editorial_wishes_dipo_manda");
         if (!raw) return DEFAULT_WISHES;
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_WISHES;
@@ -2478,7 +2796,7 @@
       const current = getLocalWishes();
       current.unshift(entry);
       try {
-        localStorage.setItem("olive_editorial_wishes", JSON.stringify(current));
+        localStorage.setItem("olive_editorial_wishes_dipo_manda", JSON.stringify(current));
       } catch {}
       renderWishes(current);
 
@@ -2512,37 +2830,6 @@
     }
 
     /* =========================================
-       SCROLL REVEAL OBSERVER
-    ========================================= */
-    let revealObserver = null;
-
-    function initReveals() {
-      if (!("IntersectionObserver" in window)) {
-        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
-        return;
-      }
-      revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-    }
-
-    function triggerVisibleReveals() {
-      document.querySelectorAll(".reveal").forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
-          el.classList.add("is-visible");
-        }
-      });
-    }
-
-    /* =========================================
        CURSOR-REACTIVE MICRO-INTERACTIONS
        (Custom Halo, Parallax, Magnetic, 3D Tilt)
     ========================================= */
@@ -2570,9 +2857,8 @@
         dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
         halo.style.transform = `translate3d(${haloX}px, ${haloY}px, 0) translate(-50%, -50%)`;
 
-        // Smooth subtle parallax on fixed left stage & cover photo
-        const nx = (mouseX / window.innerWidth - 0.5) * 2;  // -1 .. 1
-        const ny = (mouseY / window.innerHeight - 0.5) * 2; // -1 .. 1
+        const nx = (mouseX / window.innerWidth - 0.5) * 2;
+        const ny = (mouseY / window.innerHeight - 0.5) * 2;
 
         if (stageBg) {
           stageBg.style.transform = `translate3d(${nx * -12}px, ${ny * -10}px, 0) scale(1.03)`;
@@ -2580,7 +2866,7 @@
         if (coverImg && !document.getElementById("cover-overlay").classList.contains("is-opened")) {
           coverImg.style.transform = `translate3d(${nx * -8}px, ${ny * -6}px, 0) scale(1.04)`;
         }
-        if (heroImg) {
+        if (heroImg && scrollChoreographyStarted) {
           heroImg.style.transform = `translate3d(${nx * -6}px, ${ny * -5}px, 0) scale(1.03)`;
         }
 
@@ -2598,19 +2884,16 @@
           dot.style.opacity = "1";
         }
 
-        // Update desktop stage spotlight coordinates
         if (stage) {
           const rect = stage.getBoundingClientRect();
           stage.style.setProperty("--mx", `${e.clientX - rect.left}px`);
           stage.style.setProperty("--my", `${e.clientY - rect.top}px`);
         }
 
-        // Adapt cursor contrast on dark/olive surfaces
         const overDark = e.target && e.target.closest("[data-cursor-dark]");
         halo.classList.toggle("on-dark", Boolean(overDark));
         dot.classList.toggle("on-dark", Boolean(overDark));
 
-        // Expand halo over interactive elements
         const interactive = e.target && e.target.closest("a, button, .gallery-tile, .filmstrip-item, [data-tilt], input, textarea, select");
         halo.classList.toggle("is-active", Boolean(interactive));
       }, { passive: true });
@@ -2634,9 +2917,10 @@
         });
       });
 
-      // 3D Micro-Tilt & Radial Glare on Cards
+      // 3D Micro-Tilt & Radial Glare on Cards (never conflicts with scroll wrappers)
       document.querySelectorAll("[data-tilt]").forEach((card) => {
         card.addEventListener("mousemove", (e) => {
+          if (card.hasAttribute("data-anim") && !card.classList.contains("in-view")) return;
           const rect = card.getBoundingClientRect();
           const px = (e.clientX - rect.left) / rect.width;
           const py = (e.clientY - rect.top) / rect.height;
@@ -2649,6 +2933,7 @@
         });
 
         card.addEventListener("mouseleave", () => {
+          if (card.hasAttribute("data-anim") && !card.classList.contains("in-view")) return;
           card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
         });
       });
@@ -2658,7 +2943,6 @@
        INIT ON DOM READY
     ========================================= */
     document.addEventListener("DOMContentLoaded", () => {
-      // Guest Name from ?to= URL parameter
       const params = new URLSearchParams(window.location.search);
       const guest = params.get("to");
       if (guest) {
@@ -2671,7 +2955,6 @@
       document.querySelectorAll("img[data-smart-img]").forEach(attachSmartImageFallback);
       startCountdown();
       loadWishes();
-      initReveals();
       initCursorInteractions();
     });
   </script>
